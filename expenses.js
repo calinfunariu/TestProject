@@ -24,6 +24,17 @@ const Expenses = {
   total(expenses) {
     return expenses.reduce((sum, e) => sum + e.amount, 0);
   },
+
+  // Suma pe fiecare categorie folosită, de la cea mai mare la cea mai mică.
+  byCategory(expenses) {
+    const totals = new Map();
+    for (const e of expenses) {
+      totals.set(e.category, (totals.get(e.category) || 0) + e.amount);
+    }
+    return [...totals]
+      .map(([category, amount]) => ({ category, amount }))
+      .sort((a, b) => b.amount - a.amount);
+  },
 };
 
 // În browser, Expenses e global; în teste îl încărcăm cu require.

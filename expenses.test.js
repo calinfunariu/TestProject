@@ -33,3 +33,16 @@ test("calculează totalul", () => {
   assert.equal(Expenses.total(Expenses.forMonth(list, "2026-12")), 3030);
   assert.equal(Expenses.total([]), 0);
 });
+
+test("adună pe categorii, cea mai mare prima", () => {
+  const result = Expenses.byCategory([
+    { category: "Transport", amount: 500 },
+    { category: "Mâncare", amount: 400 },
+    { category: "Mâncare", amount: 300 },
+  ]);
+  assert.deepEqual(result, [
+    { category: "Mâncare", amount: 700 },
+    { category: "Transport", amount: 500 },
+  ]);
+  assert.deepEqual(Expenses.byCategory([]), []);
+});
