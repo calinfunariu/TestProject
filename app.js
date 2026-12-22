@@ -18,6 +18,27 @@ function render() {
   $("total").textContent = Expenses.formatAmount(Expenses.total(visible));
   $("empty").hidden = visible.length > 0;
   $("list").replaceChildren(...visible.map(row));
+
+  const categories = Expenses.byCategory(visible);
+  $("chart").hidden = categories.length === 0;
+  $("bars").replaceChildren(...categories.map((c) => bar(c, categories[0].amount)));
+}
+
+// Cea mai mare categorie umple toată lățimea; celelalte sunt proporționale cu ea.
+function bar({ category, amount }, max) {
+  const li = document.createElement("li");
+
+  const name = document.createElement("span");
+  name.textContent = category;
+  const value = document.createElement("strong");
+  value.textContent = Expenses.formatAmount(amount);
+
+  const fill = document.createElement("div");
+  fill.className = "bar";
+  fill.style.width = `${(amount / max) * 100}%`;
+
+  li.append(name, value, fill);
+  return li;
 }
 
 function row(expense) {

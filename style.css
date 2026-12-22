@@ -20,3 +20,8 @@ li { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top:
 .details small { display: block; color: #55645e; }
 li strong { white-space: nowrap; }
 .remove { width: auto; }
+
+#chart { margin-bottom: 24px; }
+h2 { margin: 0 0 8px; font-size: 18px; }
+#bars li { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 6px 0; border: 0; }
+.bar { grid-column: 1 / -1; height: 24px; min-width: 2px; background: #17654b; border-radius: 0 4px 4px 0; }
