@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tracker de cheltuieli</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Cheltuieli</h1>
+
+    <form id="form">
+      <label>Descriere <input id="description" required maxlength="80"></label>
+      <label>Sumă (lei) <input id="amount" required inputmode="decimal" placeholder="12,50"></label>
+      <label>Categorie <select id="category"></select></label>
+      <label>Data <input id="date" type="date" required></label>
+      <button>Adaugă</button>
+      <p id="error" role="alert"></p>
+    </form>
+
+    <section>
+      <label>Luna <input id="month" type="month" required></label>
+      <p>Total: <strong id="total"></strong></p>
+    </section>
+
+    <ul id="list"></ul>
+    <p id="empty">Nicio cheltuială în luna aleasă.</p>
+  </main>
+  <script src="expenses.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
