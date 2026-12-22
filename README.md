@@ -3,9 +3,11 @@
 Mini proiect de învățare: o pagină web simplă în care notezi cheltuieli și vezi totalul pe lună.
 Datele rămân doar în browserul tău.
 
-## Cum o pornești
+## Deschide aplicația
 
-Descarcă proiectul (**Code → Download ZIP**), dezarhivează-l și deschide `index.html` cu dublu-click.
+**https://calinfunariu.github.io/TestProject/**
+
+Se actualizează automat după fiecare merge în `main`. Fiecare browser are propria listă de cheltuieli.
 
 ## Teste
 
